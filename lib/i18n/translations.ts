@@ -435,6 +435,7 @@ export const translations = {
     },
     clientesVideos: {
       title: "Companies that already hire with us",
+      videosTitle: "How we work, on video",
       subtitle: "Some of the teams we have helped grow, and how we work, on video.",
       exampleBadge: "Example",
       videoPlaceholder: "Your video here",
@@ -1369,6 +1370,7 @@ export const translations = {
     },
     clientesVideos: {
       title: "Empresas que ya contratan con nosotros",
+      videosTitle: "Cómo trabajamos, en vídeo",
       subtitle: "Algunos de los equipos a los que hemos ayudado a crecer, y cómo trabajamos, en vídeo.",
       exampleBadge: "Ejemplo",
       videoPlaceholder: "Tu vídeo aquí",

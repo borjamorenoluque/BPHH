@@ -4,6 +4,9 @@
  * Cómo añadir un cliente (3 pasos):
  *   1. Copia una línea de CLIENTES y cambia el nombre.
  *   2. Si tienes logo, guárdalo en public/clientes/ y pon logo: "/clientes/mi-logo.png".
+ *      Súbelo como archivo de imagen (PNG con fondo transparente o SVG), recortado
+ *      sin márgenes. Pon ancho y alto para que pese lo mismo que el resto:
+ *      alto ≈ raíz(2300 / proporción) y ancho = proporción × alto.
  *      Sin logo se muestra el nombre en texto, que también queda bien.
  *   3. Borra esEjemplo: true. Guarda y listo.
  *
@@ -21,6 +24,13 @@ export type Cliente = {
   nombre: string;
   /** Ruta del logo dentro de public/, p. ej. "/clientes/acme.png". Opcional. */
   logo?: string;
+  /**
+   * Tamaño en píxeles con el que se muestra el logo. Se calcula para que todos
+   * los logos pesen lo mismo a la vista (ancho × alto ≈ 2.300 px²), como en
+   * cadencia.es. Si no lo pones, el logo se muestra a 26 px de alto.
+   */
+  ancho?: number;
+  alto?: number;
   /** Sector o dato breve, p. ej. "Fintech · Madrid". Opcional. */
   sector?: string;
   /** true = tarjeta de ejemplo, no es un cliente real. */
@@ -38,36 +48,36 @@ export type Video = {
 };
 
 export const CLIENTES: Cliente[] = [
-  { nombre: "Clínicas Ávila", logo: "/clientes/clinicas-avila.png" },
-  { nombre: "Holcim", logo: "/clientes/holcim.svg" },
-  { nombre: "Discesur", logo: "/clientes/discesur.svg" },
-  { nombre: "Chipfy", logo: "/clientes/chipfy.png" },
-  { nombre: "Macco Robotics", logo: "/clientes/macco-robotics.png" },
-  { nombre: "Asian House", logo: "/clientes/asian-house.png" },
-  { nombre: "Magna General Contractors", logo: "/clientes/magna-general-contractors.png" },
-  { nombre: "IberianHub", logo: "/clientes/iberianhub.svg" },
-  { nombre: "Sensia", logo: "/clientes/sensia.png" },
-  { nombre: "Ibersys", logo: "/clientes/ibersys.png" },
-  { nombre: "Fagor", logo: "/clientes/fagor.png" },
-  { nombre: "6TL - Digi Process", logo: "/clientes/6tl-digi-process.png" },
-  { nombre: "Clínica San Rafael", logo: "/clientes/clinica-san-rafael.svg" },
-  { nombre: "Envira", logo: "/clientes/envira.png" },
-  { nombre: "Eigo", logo: "/clientes/eigo.png" },
-  { nombre: "Docplanner", logo: "/clientes/docplanner.svg" },
-  { nombre: "Cuerva", logo: "/clientes/cuerva.svg" },
-  { nombre: "Hardis", logo: "/clientes/hardis.png" },
-  { nombre: "Allianz", logo: "/clientes/allianz.png" },
-  { nombre: "IFMA España", logo: "/clientes/ifma-espana.png" },
-  { nombre: "Innova IRV", logo: "/clientes/innova-irv.svg" },
-  { nombre: "Jungle", logo: "/clientes/jungle.svg" },
-  { nombre: "1907 Hoteles Group", logo: "/clientes/1907-hoteles-group.png" },
-  { nombre: "Uniteco", logo: "/clientes/uniteco.png" },
-  { nombre: "Nanusens", logo: "/clientes/nanusens.png" },
-  { nombre: "GSE", logo: "/clientes/gse.png" },
-  { nombre: "Synthara", logo: "/clientes/synthara.png" },
-  { nombre: "CSP Spain", logo: "/clientes/csp-spain.png" },
-  { nombre: "Kronos", logo: "/clientes/kronos.png" },
-  { nombre: "Nexthink", logo: "/clientes/nexthink.png" },
+  { nombre: "Clínicas Ávila", logo: "/clientes/clinicas-avila.png", ancho: 68, alto: 34 },
+  { nombre: "Holcim", logo: "/clientes/holcim.svg", ancho: 99, alto: 23 },
+  { nombre: "Discesur", logo: "/clientes/discesur.svg", ancho: 140, alto: 18 },
+  { nombre: "Chipfy", logo: "/clientes/chipfy.png", ancho: 101, alto: 23 },
+  { nombre: "Macco Robotics", logo: "/clientes/macco-robotics.png", ancho: 168, alto: 18 },
+  { nombre: "Asian House", logo: "/clientes/asian-house.png", ancho: 148, alto: 18 },
+  { nombre: "Magna General Contractors", logo: "/clientes/magna-general-contractors.png", ancho: 119, alto: 19 },
+  { nombre: "IberianHub", logo: "/clientes/iberianhub.svg", ancho: 79, alto: 29 },
+  { nombre: "Sensia", logo: "/clientes/sensia.png", ancho: 117, alto: 20 },
+  { nombre: "Ibersys", logo: "/clientes/ibersys.png", ancho: 81, alto: 28 },
+  { nombre: "Fagor", logo: "/clientes/fagor.png", ancho: 86, alto: 27 },
+  { nombre: "6TL - Digi Process", logo: "/clientes/6tl-digi-process.png", ancho: 151, alto: 18 },
+  { nombre: "Clínica San Rafael", logo: "/clientes/clinica-san-rafael.svg", ancho: 101, alto: 23 },
+  { nombre: "Envira", logo: "/clientes/envira.png", ancho: 106, alto: 22 },
+  { nombre: "Eigo", logo: "/clientes/eigo.png", ancho: 92, alto: 25 },
+  { nombre: "Docplanner", logo: "/clientes/docplanner.svg", ancho: 121, alto: 19 },
+  { nombre: "Cuerva", logo: "/clientes/cuerva.svg", ancho: 82, alto: 28 },
+  { nombre: "Hardis", logo: "/clientes/hardis.png", ancho: 82, alto: 28 },
+  { nombre: "Allianz", logo: "/clientes/allianz.png", ancho: 96, alto: 24 },
+  { nombre: "IFMA España", logo: "/clientes/ifma-espana.png", ancho: 102, alto: 23 },
+  { nombre: "Innova IRV", logo: "/clientes/innova-irv.svg", ancho: 94, alto: 24 },
+  { nombre: "Jungle", logo: "/clientes/jungle.svg", ancho: 107, alto: 22 },
+  { nombre: "1907 Hoteles Group", logo: "/clientes/1907-hoteles-group.png", ancho: 21, alto: 46 },
+  { nombre: "Uniteco", logo: "/clientes/uniteco.png", ancho: 145, alto: 18 },
+  { nombre: "Nanusens", logo: "/clientes/nanusens.png", ancho: 89, alto: 26 },
+  { nombre: "GSE", logo: "/clientes/gse.png", ancho: 70, alto: 33 },
+  { nombre: "Synthara", logo: "/clientes/synthara.png", ancho: 95, alto: 24 },
+  { nombre: "CSP Spain", logo: "/clientes/csp-spain.png", ancho: 86, alto: 27 },
+  { nombre: "Kronos", logo: "/clientes/kronos.png", ancho: 104, alto: 22 },
+  { nombre: "Nexthink", logo: "/clientes/nexthink.png", ancho: 95, alto: 24 },
 ];
 
 export const VIDEOS: Video[] = [

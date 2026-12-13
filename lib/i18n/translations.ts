@@ -435,6 +435,13 @@ export const translations = {
       testimonial: "Botic Partners is who we work with exclusively, as they have always provided us with incredibly good profiles, not only at a technical and aptitude level but also on a personal level. I advise you to work with them, as they will surely get you the best candidates that exist.",
       testimonialAuthor: "CEO - Satisfied Client",
     },
+    clientesVideos: {
+      eyebrow: "Clients & videos",
+      title: "Companies that already hire with us",
+      subtitle: "Some of the teams we have helped grow, and how we work, on video.",
+      exampleBadge: "Example",
+      videoPlaceholder: "Your video here",
+    },
     careers: {
       title: "Explore Opportunities",
       subtitle: "Find your next role in a company that's shaping the future of AI-powered talent acquisition.",
@@ -1364,6 +1371,13 @@ export const translations = {
       title: "Con la confianza de líderes de la industria",
       testimonial: "Botic Partners es con quien trabajamos en exclusiva, ya que siempre nos han proporcionado perfiles increíblemente buenos, no solo a nivel técnico y de aptitud, sino también a nivel personal. Les aconsejo que trabajen con ellos, ya que seguramente les conseguirán los mejores candidatos que existen.",
       testimonialAuthor: "CEO - Cliente Satisfecho",
+    },
+    clientesVideos: {
+      eyebrow: "Clientes y vídeos",
+      title: "Empresas que ya contratan con nosotros",
+      subtitle: "Algunos de los equipos a los que hemos ayudado a crecer, y cómo trabajamos, en vídeo.",
+      exampleBadge: "Ejemplo",
+      videoPlaceholder: "Tu vídeo aquí",
     },
     careers: {
       title: "Explorar Oportunidades",

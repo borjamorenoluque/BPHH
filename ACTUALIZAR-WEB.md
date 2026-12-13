@@ -32,6 +32,7 @@ Edita siempre las dos versiones para que la web quede coherente.
 | Proceso de reclutamiento (4 pasos) | `recruitment` | `app/components/RecruitmentTimeline.tsx` |
 | Industrias | `industries` | `app/components/Industries.tsx` |
 | Scouting estratégico | `services.partnerships` | `app/components/PartnershipsSection.tsx` |
+| Clientes y vídeos | `clientesVideos` (título) + datos en `lib/clientes-videos.ts` | `app/components/ClientesVideos.tsx` |
 | Sobre nosotros (fundador) | texto en el propio componente | `app/components/AboutUs.tsx` |
 | Reseñas Trustpilot | lista `reviews` en el componente | `app/components/TrustpilotReviews.tsx` |
 | Contacto | `contact` | `app/components/ContactForm.tsx` |
@@ -61,3 +62,26 @@ Notas:
 3. Sube la rama a GitHub; Vercel genera una URL de vista previa.
 4. Revisa la vista previa (incluido que `/careers` sigue funcionando).
 5. Fusiona a `main` y Vercel despliega en boticpartners.com.
+
+## Clientes y vídeos (sección nueva)
+
+Los datos viven en **`lib/clientes-videos.ts`**; no hace falta tocar el
+componente. La sección sale con tarjetas marcadas "Ejemplo" hasta que
+pongas datos reales: sustitúyelas antes de publicar.
+
+Añadir un cliente:
+
+1. Copia una línea de `CLIENTES` y cambia el nombre.
+2. Logo opcional: guárdalo en `public/clientes/` y pon
+   `logo: "/clientes/mi-logo.png"`. Sin logo se muestra el nombre.
+3. Borra `esEjemplo: true`.
+
+Añadir un vídeo:
+
+1. Copia un bloque de `VIDEOS` y cambia título y descripción.
+2. Pega la URL de YouTube o Vimeo, o un `.mp4` en `public/videos/`
+   (`url: "/videos/mi-video.mp4"`).
+3. Borra `esEjemplo: true`.
+
+El título de la sección se cambia en `lib/i18n/translations.ts`,
+clave `clientesVideos`, en español e inglés.

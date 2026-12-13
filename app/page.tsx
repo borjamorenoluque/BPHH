@@ -13,6 +13,7 @@ import RecruitmentTimeline from "./components/RecruitmentTimeline"
 import AboutUs from "./components/AboutUs"
 import TalentDemoBanner from "./components/banerTalent"
 import TrustpilotReviews from "./components/TrustpilotReviews"
+import ClientesVideos from "./components/ClientesVideos"
 
 export default function Home() {
   return (
@@ -32,6 +33,7 @@ export default function Home() {
         </section>
 <PartnershipsSection />
         <PartnershipsVideo />
+        <ClientesVideos />
         <AboutUs/>
         <TrustpilotReviews />
         <ContactForm />

@@ -51,9 +51,7 @@ export const translations = {
     },
     home: {
       hero: {
-        eyebrow: "Headhunting · AI automation · Strategic scouting",
-        title: "The right talent. Faster, with AI and judgement.",
-        subtitle: "We connect top-tier talent with leading companies, combining AI-powered search with senior headhunting judgement to secure the right fit — not just a CV that matches.",
+        title: "Your headhunting partner",
         lastMatch: "Last Matches",
         jobTitle: "Senior Backend Engineer",
         jobDescription: "A leading fintech company is looking for a skilled engineer to build and scale their core infrastructure.",
@@ -436,7 +434,6 @@ export const translations = {
       testimonialAuthor: "CEO - Satisfied Client",
     },
     clientesVideos: {
-      eyebrow: "Clients & videos",
       title: "Companies that already hire with us",
       subtitle: "Some of the teams we have helped grow, and how we work, on video.",
       exampleBadge: "Example",
@@ -999,9 +996,7 @@ export const translations = {
     },
     home: {
       hero: {
-        eyebrow: "Headhunting · Automatización con IA · Scouting estratégico",
-        title: "El talento adecuado. Más rápido, con IA y criterio.",
-        subtitle: "Conectamos talento de primer nivel con empresas líderes, combinando búsqueda potenciada por IA con criterio senior de headhunting para asegurar el encaje adecuado, no solo un CV que encaja en papel.",
+        title: "Somos tu partner en headhunting",
         lastMatch: "Últimos matches",
         jobTitle: "Ingeniero de backend senior",
         jobDescription: "Una empresa líder en fintech busca un ingeniero calificado para construir y escalar su infraestructura central.",
@@ -1373,7 +1368,6 @@ export const translations = {
       testimonialAuthor: "CEO - Cliente Satisfecho",
     },
     clientesVideos: {
-      eyebrow: "Clientes y vídeos",
       title: "Empresas que ya contratan con nosotros",
       subtitle: "Algunos de los equipos a los que hemos ayudado a crecer, y cómo trabajamos, en vídeo.",
       exampleBadge: "Ejemplo",

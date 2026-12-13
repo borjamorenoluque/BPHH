@@ -80,7 +80,6 @@ export default function ClientesVideos() {
           transition={{ duration: 0.5 }}
           className="mx-auto max-w-2xl text-center"
         >
-          <p className="botic-eyebrow text-boticPurple">{t("clientesVideos.eyebrow")}</p>
           <h2 className="mt-3 text-3xl font-bold tracking-tight text-slate-900 md:text-4xl">
             {t("clientesVideos.title")}
           </h2>
@@ -88,7 +87,7 @@ export default function ClientesVideos() {
         </motion.div>
 
         {CLIENTES.length > 0 && (
-          <div className="mt-10 grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-6">
+          <div className="mt-10 grid grid-cols-2 items-center gap-x-8 gap-y-6 sm:grid-cols-3 lg:grid-cols-5">
             {CLIENTES.map((cliente, i) => (
               <motion.div
                 key={`${cliente.nombre}-${i}`}
@@ -96,7 +95,7 @@ export default function ClientesVideos() {
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true, amount: 0.4 }}
                 transition={{ duration: 0.4, delay: i * 0.05 }}
-                className="relative flex min-h-24 flex-col items-center justify-center gap-1 rounded-2xl bg-white px-3 py-4 text-center ring-1 ring-slate-200 transition hover:ring-boticPurple/50"
+                className="group relative flex h-16 items-center justify-center px-2 text-center"
               >
                 {cliente.esEjemplo && (
                   <span className="absolute right-2 top-2 rounded-full bg-amber-400 px-2 py-0.5 text-[10px] font-bold text-amber-950">
@@ -105,11 +104,10 @@ export default function ClientesVideos() {
                 )}
                 {cliente.logo ? (
                   // eslint-disable-next-line @next/next/no-img-element
-                  <img src={cliente.logo} alt={cliente.nombre} className="max-h-12 w-auto object-contain" />
+                  <img src={cliente.logo} alt={cliente.nombre} loading="lazy" className="max-h-10 w-auto max-w-[150px] object-contain opacity-70 grayscale transition duration-300 group-hover:opacity-100 group-hover:grayscale-0" />
                 ) : (
-                  <span className="font-semibold text-slate-700">{cliente.nombre}</span>
+                  <span className="text-base font-bold uppercase tracking-wide text-slate-500 transition group-hover:text-slate-800">{cliente.nombre}</span>
                 )}
-                {cliente.sector && <span className="text-xs text-slate-500">{cliente.sector}</span>}
               </motion.div>
             ))}
           </div>

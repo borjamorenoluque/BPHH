@@ -44,7 +44,6 @@ export default function CoreServicesSection() {
     <section id="core-services" className="py-20 md:py-28 bg-gradient-to-b from-gray-50 to-white scroll-mt-20">
       <div className="container mx-auto px-4">
         <motion.div initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ duration: 0.5 }} className="text-center max-w-2xl mx-auto mb-14">
-          <p className="botic-eyebrow text-boticPurple mb-3">{t("coreServices.whatWeDo")}</p>
           <h2 className="text-3xl md:text-5xl font-bold tracking-tight text-gray-900">
             {t("coreServices.sectionTitle")}
           </h2>

@@ -101,15 +101,11 @@ export default function Hero() {
           initial={{ opacity: 0, y: 24 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.6, ease: "easeOut" }}
-          className="space-y-6 text-center md:text-left"
+          className="space-y-10 text-center md:text-left"
         >
-          <p className="botic-eyebrow text-indigo-300">{t("home.hero.eyebrow")}</p>
-          <h1 className="text-4xl md:text-5xl lg:text-6xl font-bold leading-[1.05] tracking-tight">
+          <h1 className="text-6xl md:text-7xl lg:text-8xl font-bold leading-[0.98] tracking-tight">
             {t("home.hero.title")}
           </h1>
-          <p className="text-lg md:text-xl text-gray-200 leading-relaxed max-w-xl mx-auto md:mx-0">
-            {t("home.hero.subtitle")}
-          </p>
           <div className="flex flex-col sm:flex-row gap-3 justify-center md:justify-start pt-2">
             <a
               href="#contact"
@@ -126,7 +122,7 @@ export default function Hero() {
           </div>
         </motion.div>
         <div className="flex justify-center md:justify-end mb-8 md:mb-0">
-          <Card className="w-full max-w-md bg-white/[0.07] backdrop-blur-md text-white shadow-2xl border border-white/20 rounded-3xl">
+          <Card className="w-full max-w-md bg-white/[0.04] backdrop-blur-md text-white shadow-none border border-white/10 rounded-3xl">
             <CardContent className="p-6 space-y-4">
               <div className="flex items-center justify-between">
                 <Badge className="bg-primary/80 text-white px-3 py-1 rounded-full text-sm">

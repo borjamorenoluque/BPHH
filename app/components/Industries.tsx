@@ -133,7 +133,6 @@ export default function Industries() {
 
       <div className="container mx-auto px-4 relative z-10">
         <div className="text-center mb-16">
-          <p className="botic-eyebrow text-boticPurple mb-3">{t("nav.industries")}</p>
           <h2 className="text-3xl md:text-5xl font-bold tracking-tight mb-4 text-gray-900">
             {t("industries.title")}
           </h2>

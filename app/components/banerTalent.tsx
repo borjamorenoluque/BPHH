@@ -10,7 +10,7 @@ export default function TalentDemoBanner() {
 
   return (
     <section className="bg-gradient-to-r from-boticPurple/10 to-boticPurple/5 dark:from-boticPurple/20 dark:to-gray-900">
-      <div className="container mx-auto px-4 sm:px-6 lg:px-8 py-16">
+      <div className="container mx-auto px-4 py-16">
         <motion.div initial={{ opacity: 0, y: 30 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ duration: 0.5 }} className="bg-white dark:bg-gray-800 rounded-2xl shadow-xl border border-gray-200 dark:border-gray-700 p-10 text-center">
 
           {/* Title */}

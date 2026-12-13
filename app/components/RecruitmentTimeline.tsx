@@ -18,7 +18,7 @@ export default function RecruitmentTimeline() {
     <section className="bg-[#111126] text-white py-20 md:py-28 relative overflow-hidden">
       <div className="pointer-events-none absolute -top-32 right-0 h-96 w-96 rounded-full bg-boticPurple/25 blur-3xl" />
       <div className="pointer-events-none absolute -bottom-40 left-0 h-96 w-96 rounded-full bg-indigo-500/15 blur-3xl" />
-      <div className="relative max-w-6xl mx-auto px-4">
+      <div className="relative container mx-auto px-4">
         <motion.div initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ duration: 0.5 }} className="text-center max-w-2xl mx-auto mb-16">
           <h2 className="text-3xl md:text-5xl font-bold tracking-tight">{t("recruitment.title")}</h2>
           <p className="mt-4 text-lg text-gray-300 leading-relaxed">{t("recruitment.subtitle")}</p>

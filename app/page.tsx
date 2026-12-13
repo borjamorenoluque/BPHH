@@ -14,6 +14,7 @@ import AboutUs from "./components/AboutUs"
 import TalentDemoBanner from "./components/banerTalent"
 import TrustpilotReviews from "./components/TrustpilotReviews"
 import ClientesVideos from "./components/ClientesVideos"
+import ClientLogos from "./components/ClientLogos"
 
 export default function Home() {
   return (
@@ -36,6 +37,7 @@ export default function Home() {
         <ClientesVideos />
         <AboutUs/>
         <TrustpilotReviews />
+        <ClientLogos />
         <ContactForm />
       </main>                                                                                                        
       <Footer />

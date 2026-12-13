@@ -3,7 +3,7 @@
 import { motion } from "framer-motion";
 import { Play } from "lucide-react";
 import { useLanguage } from "@/lib/i18n/LanguageContext";
-import { CLIENTES, VIDEOS, type Video } from "@/lib/clientes-videos";
+import { VIDEOS, type Video } from "@/lib/clientes-videos";
 
 function embedUrl(url: string): string | null {
   const yt = url.match(/(?:youtube\.com\/(?:watch\?v=|embed\/|shorts\/)|youtu\.be\/)([\w-]{6,})/);
@@ -68,10 +68,10 @@ function VideoCard({ video, index }: { video: Video; index: number }) {
 
 export default function ClientesVideos() {
   const { t } = useLanguage();
-  if (CLIENTES.length === 0 && VIDEOS.length === 0) return null;
+  if (VIDEOS.length === 0) return null;
 
   return (
-    <section id="clientes" className="scroll-mt-20 bg-slate-50 py-16 md:py-20">
+    <section id="videos" className="scroll-mt-20 bg-slate-50 py-16 md:py-20">
       <div className="container mx-auto px-4">
         <motion.div
           initial={{ opacity: 0, y: 20 }}
@@ -81,39 +81,10 @@ export default function ClientesVideos() {
           className="mx-auto max-w-2xl text-center"
         >
           <h2 className="mt-3 text-3xl font-bold tracking-tight text-slate-900 md:text-4xl">
-            {t("clientesVideos.title")}
+            {t("clientesVideos.videosTitle")}
           </h2>
           <p className="mt-3 text-slate-600">{t("clientesVideos.subtitle")}</p>
         </motion.div>
-
-        {CLIENTES.length > 0 && (
-          <div className="botic-marquee relative mt-10 overflow-hidden [mask-image:linear-gradient(to_right,transparent,black_8%,black_92%,transparent)]">
-            <div className="botic-marquee-track flex w-max items-center">
-              {[0, 1].map((copia) => (
-                <div key={copia} aria-hidden={copia === 1} className="flex shrink-0 items-center">
-                  {CLIENTES.map((cliente, i) => (
-                    <div
-                      key={`${copia}-${cliente.nombre}-${i}`}
-                      className="group relative flex h-16 w-44 shrink-0 items-center justify-center px-4 text-center"
-                    >
-                      {cliente.esEjemplo && (
-                        <span className="absolute right-2 top-2 rounded-full bg-amber-400 px-2 py-0.5 text-[10px] font-bold text-amber-950">
-                          {t("clientesVideos.exampleBadge")}
-                        </span>
-                      )}
-                      {cliente.logo ? (
-                        // eslint-disable-next-line @next/next/no-img-element
-                        <img src={cliente.logo} alt={copia === 0 ? cliente.nombre : ""} loading="lazy" className="max-h-10 w-auto max-w-[150px] object-contain opacity-70 grayscale transition duration-300 group-hover:opacity-100 group-hover:grayscale-0" />
-                      ) : (
-                        <span className="text-base font-bold uppercase tracking-wide text-slate-500 transition group-hover:text-slate-800">{cliente.nombre}</span>
-                      )}
-                    </div>
-                  ))}
-                </div>
-              ))}
-            </div>
-          </div>
-        )}
 
         {VIDEOS.length > 0 && (
           <div className="mt-10 grid gap-6 md:grid-cols-2 lg:grid-cols-3">

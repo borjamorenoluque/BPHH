@@ -103,7 +103,7 @@ export default function Hero() {
           transition={{ duration: 0.6, ease: "easeOut" }}
           className="space-y-10 text-center md:text-left"
         >
-          <h1 className="text-6xl md:text-7xl lg:text-8xl font-bold leading-[0.98] tracking-tight">
+          <h1 className="text-6xl md:text-7xl lg:text-8xl font-bold leading-[0.98] tracking-tight" style={{ fontSize: "clamp(3.5rem, 7vw, 6rem)", lineHeight: 0.98, fontWeight: 700, letterSpacing: "-0.02em", margin: 0 }}>
             {t("home.hero.title")}
           </h1>
           <div className="flex flex-col sm:flex-row gap-3 justify-center md:justify-start pt-2">

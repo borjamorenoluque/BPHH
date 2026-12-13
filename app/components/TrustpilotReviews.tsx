@@ -1,6 +1,6 @@
 "use client"
 
-import { Carousel, CarouselContent, CarouselItem, CarouselNext, CarouselPrevious } from "@/components/ui/carousel"
+import { Carousel, CarouselContent, CarouselItem } from "@/components/ui/carousel"
 import { useLanguage } from "@/lib/i18n/LanguageContext"
 import Autoplay from "embla-carousel-autoplay"
 import Image from "next/image"
@@ -228,7 +228,7 @@ export default function TrustpilotReviews() {
 
   return (
     <section id="resenas" className="py-16 md:py-20 bg-white scroll-mt-20">
-      <div className="mx-auto w-full max-w-[1400px] px-4 sm:px-6 lg:px-10">
+      <div className="mx-auto w-full max-w-6xl px-4 sm:px-6">
         <div className="mb-8 flex flex-col gap-2 md:mb-10 md:flex-row md:items-end md:justify-between">
           <h2 className="text-3xl font-bold tracking-tight text-gray-900 md:text-4xl">
             {en ? "What clients and candidates say" : "Lo que dicen clientes y candidatos"}
@@ -285,7 +285,7 @@ export default function TrustpilotReviews() {
         <Carousel opts={{ align: "start", loop: true }} plugins={[plugin.current]} className="mt-5">
           <CarouselContent className="-ml-4 lg:-ml-5">
             {rest.map((review, i) => (
-              <CarouselItem key={i} className="pl-4 sm:basis-1/2 lg:basis-1/3 lg:pl-5 xl:basis-1/4">
+              <CarouselItem key={i} className="pl-4 sm:basis-1/2 lg:basis-1/3 lg:pl-5 ">
                 <figure className="flex h-full flex-col gap-4 rounded-3xl border border-gray-200 bg-white p-6">
                   <div className="flex items-center justify-between gap-3">
                     <Stars rating={review.rating} />
@@ -300,10 +300,6 @@ export default function TrustpilotReviews() {
               </CarouselItem>
             ))}
           </CarouselContent>
-          <div className="mt-6 flex justify-center gap-3">
-            <CarouselPrevious className="static translate-y-0" />
-            <CarouselNext className="static translate-y-0" />
-          </div>
         </Carousel>
       </div>
     </section>

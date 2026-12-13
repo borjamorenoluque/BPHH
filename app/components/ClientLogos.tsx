@@ -22,7 +22,7 @@ function Logo({ cliente, oculto }: { cliente: Cliente; oculto: boolean }) {
   const alto = cliente.alto ?? 26;
   const ancho = cliente.ancho;
   return (
-    <span className="botic-proof-item" aria-hidden={oculto || undefined}>
+    <span className="botic-proof-item" aria-hidden={oculto || undefined} style={{ display: "inline-flex", alignItems: "center", justifyContent: "center", flex: "0 0 auto", marginRight: 72, position: "relative" }}>
       {cliente.logo ? (
         <>
           {/* eslint-disable-next-line @next/next/no-img-element */}
@@ -58,10 +58,10 @@ function Logo({ cliente, oculto }: { cliente: Cliente; oculto: boolean }) {
 
 function Fila({ fila, inversa, duracion }: { fila: Cliente[]; inversa?: boolean; duracion: number }) {
   return (
-    <div className="botic-proof-row">
+    <div className="botic-proof-row" style={{ overflow: "hidden", width: "100%" }}>
       <div
         className={`botic-proof-track${inversa ? " botic-proof-rev" : ""}`}
-        style={{ animationDuration: `${duracion}s` }}
+        style={{ animationDuration: `${duracion}s`, display: "flex", alignItems: "center", width: "max-content", animationName: "botic-scroll-logos", animationTimingFunction: "linear", animationIterationCount: "infinite", animationDirection: inversa ? "reverse" : "normal" }}
       >
         {Array.from({ length: COPIAS }).flatMap((_, copia) =>
           fila.map((cliente, i) => (
@@ -88,14 +88,14 @@ export default function ClientLogos() {
   );
 
   return (
-    <section id="clientes" className="botic-proof scroll-mt-20 bg-gray-50">
+    <section id="clientes" className="botic-proof scroll-mt-20 bg-gray-50"><style>{`@keyframes botic-scroll-logos{from{transform:translateX(0)}to{transform:translateX(-50%)}} .botic-proof-color{position:absolute;opacity:0} .botic-proof-item:hover .botic-proof-color{opacity:1} .botic-proof-mono{filter:grayscale(1);opacity:.55} @media (prefers-reduced-motion: reduce){.botic-proof-track{animation:none!important}}`}</style>
       <div className="botic-proof-inner">
         <h2 className="botic-proof-title text-3xl font-bold tracking-tight text-slate-900 md:text-4xl">
           {t("clientesVideos.title")}
         </h2>
-        <div className="botic-proof-box">
+        <div className="botic-proof-box" style={{ overflow: "hidden", height: 180, display: "flex", alignItems: "center", background: "#fff", width: "100%" }}>
           <div
-            className="botic-proof-rows"
+            className="botic-proof-rows" style={{ display: "flex", flexDirection: "column", gap: 26, width: "100%" }}
             role="img"
             aria-label={`${t("clientesVideos.title")}: ${clientes.map((c) => c.nombre).join(", ")}`}
           >

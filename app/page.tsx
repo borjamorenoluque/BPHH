@@ -22,6 +22,8 @@ export default function Home() {
       <Header />
       <main className="pt-[64px] bg-[#1A1A2E]">
         <Hero />
+        <TrustpilotReviews />
+        <ClientLogos />
         <section id="services" className="scroll-mt-20">
           <CoreServicesSection />
           <TalentDemoBanner />
@@ -36,8 +38,6 @@ export default function Home() {
         <PartnershipsVideo />
         <ClientesVideos />
         <AboutUs/>
-        <TrustpilotReviews />
-        <ClientLogos />
         <ContactForm />
       </main>                                                                                                        
       <Footer />

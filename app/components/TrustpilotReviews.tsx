@@ -6,15 +6,61 @@ import Autoplay from "embla-carousel-autoplay"
 import Image from "next/image"
 import { useRef } from "react"
 
-const reviews = [
+const TRUSTPILOT_URL = "https://es.trustpilot.com/review/boticpartners.com"
+const RATING = 4.5
+const TOTAL_REVIEWS = 13
+
+type Review = {
+  name: string
+  /** Cargo y empresa, p. ej. "CEO, Nanusens". Vacío si no se conoce. */
+  company: string
+  avatar: string
+  rating: number
+  /** Fecha de la reseña en Trustpilot. Vacío en testimonios de clientes. */
+  date: string
+  title?: string
+  text: string
+  /** "cliente" = testimonio de empresa cliente; "trustpilot" = reseña pública de candidato. */
+  source: "cliente" | "trustpilot"
+}
+
+// Testimonios de clientes (deck de Botic Partners) y una selección de reseñas de Trustpilot.
+const reviews: Review[] = [
   {
-    name: "Rebeca Ayuso Álvarez",
-    company: "KPMG España",
-    avatar: "/avatars/ayuso.jpeg",
+    name: "Josep Montanyà",
+    company: "CEO, Nanusens",
+    avatar: "/avatars/josep-montanya.jpg",
     rating: 5,
-    date: "10 de marzo, 2026",
-    title: "Todo ha ido muy bien",
-    text: "Todo ha ido muy bien. Borja me ha aportado la cercanía y seguimiento que se requiere en un momento de cambio.",
+    date: "",
+    text: "We work with Borja exclusively and the results have been exceptional. He analyzes every opportunity in depth, both technically and on a human level, and only brings us what truly fits.",
+    source: "cliente",
+  },
+  {
+    name: "Leonardo Soler Rangel",
+    company: "Operations, CSP Spain",
+    avatar: "/avatars/leonardo-soler.jpg",
+    rating: 5,
+    date: "",
+    text: "The experience was very positive from start to finish. Communication was smooth and follow-up constant. What I value most is the support after the interview, genuine care for the candidate.",
+    source: "cliente",
+  },
+  {
+    name: "Manu Nair",
+    company: "CEO & Founder, Synthara AG",
+    avatar: "/avatars/manu-nair.jpg",
+    rating: 5,
+    date: "",
+    text: "Botic Partners has been a trusted partner for Synthara, supporting us in both business development and talent acquisition. Approachable, professional, and always quick to respond.",
+    source: "cliente",
+  },
+  {
+    name: "Adrián Menéndez",
+    company: "Regional Director, Kronos Group",
+    avatar: "/avatars/adrian-menendez.jpg",
+    rating: 5,
+    date: "",
+    text: "Having worked with other headhunting firms, Botic Partners level of service is among the best: detailed candidate reports, fast responses and strong adaptability.",
+    source: "cliente",
   },
   {
     name: "Núria Martí",
@@ -23,79 +69,90 @@ const reviews = [
     rating: 5,
     date: "4 de febrero, 2026",
     title: "Experiencia de selección excelente",
-    text: "Borja es una persona excepcional, un ejemplo de cómo debería gestionarse un proceso de selección. Desde el primer momento supo entender mi perfil y encontrar un encaje perfecto con la empresa. Su profesionalidad es impecable, pero lo que realmente marca la diferencia es su cercanía y humanidad durante todo el proceso.",
+    text: "Borja es una persona excepcional, un ejemplo de cómo debería gestionarse un proceso de selección. Desde el primer momento supo entender mi perfil y encontrar un encaje perfecto con la empresa.",
+    source: "trustpilot",
   },
   {
-    name: "Abhairaj Singh",
-    company: "IBM",
-    avatar: "/avatars/ABJ.jpeg",
-    rating: 4,
-    date: "2 de febrero, 2026",
-    title: "Borja was great",
-    text: "Borja gave me the confidence to do my best. Unfortunately, I could not secure the job but this was a good learning experience.",
-  },
-  {
-    name: "Nicolas Sopeña Lopez De Lerma",
-    company: "Astara",
-    avatar: "/avatars/nicolas.png",
+    name: "Vicent Rodrigo",
+    company: "",
+    avatar: "",
     rating: 5,
-    date: "14 de enero, 2026",
-    title: "Excellent service and management",
-    text: "Excellent service and management.",
+    date: "22 de junio, 2026",
+    title: "Servicio excelente",
+    text: "Quiero agradecer a Borja por su profesionalidad y cercanía durante todo el proceso. Desde el primer contacto me explicó la oportunidad de forma clara y estuvo disponible para resolver cualquier duda.",
+    source: "trustpilot",
   },
   {
-    name: "Laura Núñez Molero",
-    company: "CECOP Group",
-    avatar: "/avatars/LAURA .png",
+    name: "Victor Lobo",
+    company: "",
+    avatar: "",
     rating: 5,
-    date: "13 de enero, 2026",
-    title: "Todo muy bien 👍",
-    text: "Todo muy bien 👍",
+    date: "3 de septiembre, 2026",
+    title: "Headhunting confiable",
+    text: "Son serios, profesionales y aseguran la calidad de los perfiles con muchas garantías en el proceso de selección.",
+    source: "trustpilot",
+  },
+  {
+    name: "Ana",
+    company: "",
+    avatar: "",
+    rating: 5,
+    date: "23 de septiembre, 2026",
+    title: "Muy contenta con la atención",
+    text: "Muy contenta con la atención de Borja, gracias a él conseguí una entrevista en una buena empresa. Además te facilita mucha información y consejos de cara a la entrevista y hace seguimiento de cómo va el proceso de contratación.",
+    source: "trustpilot",
+  },
+  {
+    name: "Rebeca Ayuso Álvarez",
+    company: "KPMG España",
+    avatar: "/avatars/ayuso.jpeg",
+    rating: 5,
+    date: "10 de marzo, 2026",
+    title: "Todo ha ido muy bien",
+    text: "Todo ha ido muy bien. Borja me ha aportado la cercanía y seguimiento que se requiere en un momento de cambio.",
+    source: "trustpilot",
+  },
+  {
+    name: "Franco Ferrari",
+    company: "",
+    avatar: "",
+    rating: 5,
+    date: "27 de julio, 2026",
+    title: "Todo perfecto",
+    text: "Borja es muy profesional, ayudó mucho a que el proceso de selección sea simple, fácil y rápido. En todo momento hizo seguimiento y respondió mis preguntas.",
+    source: "trustpilot",
+  },
+  {
+    name: "Vanessa Moya",
+    company: "",
+    avatar: "",
+    rating: 5,
+    date: "13 de abril, 2026",
+    title: "Muy complacida",
+    text: "Desde que me contactaron, ha sido un proceso sencillo. Lograron involucrarme en la selección de una empresa que tiene mis valores y me siento muy complacida desde el primer contacto.",
+    source: "trustpilot",
   },
 ]
 
-function StarRating({ rating }: { rating: number }) {
-  return (
-    <div className="flex gap-0.5">
-      {Array.from({ length: 5 }).map((_, i) => (
-        <img
-          key={i}
-          src="https://jyliu6i7fajxf7tx.public.blob.vercel-storage.com/TRST.L.svg"
-          alt="star"
-          className={`w-5 h-5 ${i < rating ? "opacity-100" : "opacity-20"}`}
-        />
-      ))}
-    </div>
-  )
-}
+// Reseña destacada en grande (índice dentro de `reviews`)
+const FEATURED = 0
 
-function YellowStarRating({ rating }: { rating: number }) {
-  const full = Math.floor(rating)
-  const partial = rating - full // 0.1 for 4.1
+const STAR = "M10 1l2.39 5.26 5.61.49-4.2 3.76 1.3 5.49L10 13.27l-5.1 2.73 1.3-5.49L2 6.75l5.61-.49z"
 
+function Stars({ rating, size = 18 }: { rating: number; size?: number }) {
   return (
-    <div className="flex gap-0.5">
+    <div className="flex gap-0.5" aria-label={`${rating} / 5`}>
       {Array.from({ length: 5 }).map((_, i) => {
-        const fill = i < full ? 1 : i === full ? partial : 0
-        const id = `clip-${i}`
+        const fill = Math.max(0, Math.min(1, rating - i))
         return (
-          <svg key={i} width="20" height="20" viewBox="0 0 20 20">
+          <svg key={i} width={size} height={size} viewBox="0 0 20 20" aria-hidden="true">
             <defs>
-              <clipPath id={id}>
+              <clipPath id={`tp-${size}-${i}-${Math.round(fill * 100)}`}>
                 <rect x="0" y="0" width={20 * fill} height="20" />
               </clipPath>
             </defs>
-            {/* Background star (gray) */}
-            <path
-              d="M10 1l2.39 5.26 5.61.49-4.2 3.76 1.3 5.49L10 13.27l-5.1 2.73 1.3-5.49L2 6.75l5.61-.49z"
-              fill="#d1d5db"
-            />
-            {/* Foreground star (yellow), clipped */}
-            <path
-              d="M10 1l2.39 5.26 5.61.49-4.2 3.76 1.3 5.49L10 13.27l-5.1 2.73 1.3-5.49L2 6.75l5.61-.49z"
-              fill="#FACC15"
-              clipPath={`url(#${id})`}
-            />
+            <path d={STAR} fill="#dcdce6" />
+            <path d={STAR} fill="#00b67a" clipPath={`url(#tp-${size}-${i}-${Math.round(fill * 100)})`} />
           </svg>
         )
       })}
@@ -103,7 +160,23 @@ function YellowStarRating({ rating }: { rating: number }) {
   )
 }
 
-function Avatar({ name, avatar }: { name: string; avatar: string }) {
+function SourceTag({ source, en }: { source: Review["source"]; en: boolean }) {
+  if (source === "trustpilot") {
+    return (
+      <span className="inline-flex items-center gap-1 rounded-full bg-[#00b67a]/10 px-2.5 py-1 text-[11px] font-semibold text-[#00805a]">
+        <svg width="11" height="11" viewBox="0 0 20 20" aria-hidden="true"><path d={STAR} fill="#00b67a" /></svg>
+        Trustpilot
+      </span>
+    )
+  }
+  return (
+    <span className="inline-flex items-center rounded-full bg-boticPurple/10 px-2.5 py-1 text-[11px] font-semibold text-boticPurple">
+      {en ? "Client" : "Cliente"}
+    </span>
+  )
+}
+
+function Avatar({ name, avatar, size = 40 }: { name: string; avatar: string; size?: number }) {
   const initials = name
     .split(" ")
     .slice(0, 2)
@@ -113,97 +186,125 @@ function Avatar({ name, avatar }: { name: string; avatar: string }) {
 
   if (avatar) {
     return (
-      <div className="relative w-10 h-10 rounded-full overflow-hidden flex-shrink-0">
-        <Image src={avatar} alt={name} fill className="object-cover" />
+      <div className="relative rounded-full overflow-hidden flex-shrink-0" style={{ width: size, height: size }}>
+        <Image src={avatar} alt={name} fill sizes={`${size}px`} className="object-cover" />
       </div>
     )
   }
-
   return (
-    <div className="w-10 h-10 rounded-full bg-boticPurple/10 flex items-center justify-center flex-shrink-0">
+    <div
+      className="rounded-full bg-boticPurple/10 flex items-center justify-center flex-shrink-0"
+      style={{ width: size, height: size }}
+    >
       <span className="text-sm font-semibold text-boticPurple">{initials}</span>
+    </div>
+  )
+}
+
+function Author({ review, size = 40 }: { review: Review; size?: number }) {
+  return (
+    <div className="flex items-center gap-3">
+      <Avatar name={review.name} avatar={review.avatar} size={size} />
+      <div className="min-w-0">
+        <p className="text-sm font-semibold text-gray-900 truncate">{review.name}</p>
+        <p className="text-xs text-gray-500 truncate">
+          {review.company && <span className="text-boticPurple font-medium">{review.company}</span>}
+          {review.company && review.date && " · "}
+          {review.date}
+        </p>
+      </div>
     </div>
   )
 }
 
 export default function TrustpilotReviews() {
   const { language } = useLanguage()
-  const plugin = useRef(Autoplay({ delay: 4000, stopOnInteraction: true }))
+  const en = language === "en"
 
-  const heading = language === "en" ? "Our Reviews" : "Nuestras Reseñas"
-  const subheading = language === "en" ? "Verified reviews on Trustpilot" : "Reseñas verificadas en Trustpilot"
+  const plugin = useRef(Autoplay({ delay: 4500, stopOnInteraction: false, stopOnMouseEnter: true }))
+  const featured = reviews[FEATURED]
+  const rest = reviews.filter((_, i) => i !== FEATURED)
+  const ratingLabel = RATING.toLocaleString(en ? "en-GB" : "es-ES", { minimumFractionDigits: 1 })
 
   return (
-    <section className="py-16 bg-white">
-      <div className="container mx-auto px-4">
-        <div className="flex flex-col items-center text-center mb-10">
-          <h2 className="text-3xl font-bold text-gray-800 mb-1">{heading}</h2>
-          <p className="text-gray-500 text-sm mb-4">{subheading}</p>
-
-          {/* Trustpilot badge */}
-          <a
-            href="https://es.trustpilot.com/review/boticpartners.com"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="inline-flex items-center bg-white border border-gray-200 rounded-xl px-5 py-3 shadow-sm hover:shadow-md transition-shadow"
-          >
-            <div className="flex flex-col items-start">
-              <div className="flex items-center gap-1.5 mb-0.5">
-                <img
-                  src="https://jyliu6i7fajxf7tx.public.blob.vercel-storage.com/TRST.L.svg"
-                  alt="Trustpilot logo"
-                  className="w-6 h-6"
-                />
-                <span className="text-lg font-bold text-gray-900 leading-none tracking-tight">Trustpilot</span>
-              </div>
-              <div className="flex items-center gap-1.5 mt-1">
-                <YellowStarRating rating={4.1} />
-                <span className="text-sm text-gray-600 font-medium">4.1 / 5</span>
-              </div>
-            </div>
-          </a>
+    <section id="resenas" className="py-16 md:py-20 bg-white scroll-mt-20">
+      <div className="mx-auto w-full max-w-[1400px] px-4 sm:px-6 lg:px-10">
+        <div className="mb-8 flex flex-col gap-2 md:mb-10 md:flex-row md:items-end md:justify-between">
+          <h2 className="text-3xl font-bold tracking-tight text-gray-900 md:text-4xl">
+            {en ? "What clients and candidates say" : "Lo que dicen clientes y candidatos"}
+          </h2>
+          <p className="text-sm text-gray-500">{en ? "Client testimonials and verified reviews on Trustpilot" : "Testimonios de clientes y reseñas verificadas en Trustpilot"}</p>
         </div>
 
-        <Carousel
-          opts={{ align: "start", loop: true }}
-          plugins={[plugin.current]}
-          className="w-full max-w-4xl mx-auto"
-        >
-          <CarouselContent>
-            {reviews.map((review, i) => (
-              <CarouselItem key={i} className="md:basis-1/2 lg:basis-1/3">
-                <div className="h-full border border-gray-200 rounded-xl p-6 flex flex-col gap-3 bg-white shadow-sm">
-                  <StarRating rating={review.rating} />
-                  <p className="font-semibold text-gray-800">{review.title}</p>
-                  <p className="text-gray-600 text-sm flex-1">{review.text}</p>
-                  <div className="border-t border-gray-100 pt-3 flex items-center gap-3">
-                    <Avatar name={review.name} avatar={review.avatar} />
-                    <div>
-                      <p className="text-sm font-medium text-gray-800">{review.name}</p>
-                      {review.company && (
-                        <p className="text-xs text-boticPurple font-medium">{review.company}</p>
-                      )}
-                      <p className="text-xs text-gray-400">{review.date}</p>
-                    </div>
+        <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-12 lg:gap-5">
+          {/* Nota de Trustpilot */}
+          <a
+            href={TRUSTPILOT_URL}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="group flex flex-col justify-between rounded-3xl bg-[#1A1A2E] p-7 text-white transition hover:-translate-y-0.5 sm:col-span-2 lg:col-span-4 lg:p-9"
+          >
+            <div className="flex items-center gap-2 text-sm font-semibold text-white/80">
+              <svg width="18" height="18" viewBox="0 0 20 20" aria-hidden="true"><path d={STAR} fill="#00b67a" /></svg>
+              Trustpilot
+            </div>
+            <div className="mt-8">
+              <div className="flex items-baseline gap-2">
+                <span className="text-6xl font-bold leading-none md:text-7xl">{ratingLabel}</span>
+                <span className="text-lg text-white/60">/ 5</span>
+              </div>
+              <div className="mt-4"><Stars rating={RATING} size={26} /></div>
+              <p className="mt-3 text-sm text-white/70">
+                {en ? `${TOTAL_REVIEWS} verified reviews` : `${TOTAL_REVIEWS} reseñas verificadas`}
+              </p>
+            </div>
+            <span className="mt-8 text-sm font-semibold text-[#00b67a] group-hover:underline">
+              {en ? "See all reviews →" : "Ver todas las reseñas →"}
+            </span>
+          </a>
+
+          {/* Reseña destacada */}
+          <figure className="flex flex-col justify-between rounded-3xl border border-gray-200 bg-gray-50 p-7 sm:col-span-2 lg:col-span-8 lg:p-10">
+            <div>
+              <div className="flex items-center justify-between gap-3">
+                <Stars rating={featured.rating} size={22} />
+                <SourceTag source={featured.source} en={en} />
+              </div>
+              <blockquote className="mt-5 text-xl font-medium leading-relaxed text-gray-900 md:text-2xl lg:text-[1.7rem] lg:leading-snug">
+                “{featured.text}”
+              </blockquote>
+            </div>
+            <figcaption className="mt-8">
+              <Author review={featured} size={48} />
+            </figcaption>
+          </figure>
+
+        </div>
+
+        {/* Resto de reseñas en carrusel */}
+        <Carousel opts={{ align: "start", loop: true }} plugins={[plugin.current]} className="mt-5">
+          <CarouselContent className="-ml-4 lg:-ml-5">
+            {rest.map((review, i) => (
+              <CarouselItem key={i} className="pl-4 sm:basis-1/2 lg:basis-1/3 lg:pl-5 xl:basis-1/4">
+                <figure className="flex h-full flex-col gap-4 rounded-3xl border border-gray-200 bg-white p-6">
+                  <div className="flex items-center justify-between gap-3">
+                    <Stars rating={review.rating} />
+                    <SourceTag source={review.source} en={en} />
                   </div>
-                </div>
+                  {review.title && <p className="font-semibold text-gray-900">{review.title}</p>}
+                  <blockquote className="flex-1 text-[0.95rem] leading-relaxed text-gray-700">“{review.text}”</blockquote>
+                  <figcaption className="border-t border-gray-100 pt-4">
+                    <Author review={review} />
+                  </figcaption>
+                </figure>
               </CarouselItem>
             ))}
           </CarouselContent>
-          <CarouselPrevious />
-          <CarouselNext />
+          <div className="mt-6 flex justify-center gap-3">
+            <CarouselPrevious className="static translate-y-0" />
+            <CarouselNext className="static translate-y-0" />
+          </div>
         </Carousel>
-
-        <div className="text-center mt-6">
-          <a
-            href="https://es.trustpilot.com/review/boticpartners.com"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="text-sm text-[#00b67a] hover:underline font-medium"
-          >
-            {language === "en" ? "See all reviews on Trustpilot →" : "Ver todas las reseñas en Trustpilot →"}
-          </a>
-        </div>
       </div>
     </section>
   )

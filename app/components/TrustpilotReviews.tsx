@@ -10,7 +10,58 @@ const TRUSTPILOT_URL = "https://es.trustpilot.com/review/boticpartners.com"
 const RATING = 4.5
 const TOTAL_REVIEWS = 13
 
-const reviews = [
+type Review = {
+  name: string
+  /** Cargo y empresa, p. ej. "CEO, Nanusens". Vacío si no se conoce. */
+  company: string
+  avatar: string
+  rating: number
+  /** Fecha de la reseña en Trustpilot. Vacío en testimonios de clientes. */
+  date: string
+  title?: string
+  text: string
+  /** "cliente" = testimonio de empresa cliente; "trustpilot" = reseña pública de candidato. */
+  source: "cliente" | "trustpilot"
+}
+
+// Testimonios de clientes (deck de Botic Partners) y una selección de reseñas de Trustpilot.
+const reviews: Review[] = [
+  {
+    name: "Josep Montanyà",
+    company: "CEO, Nanusens",
+    avatar: "/avatars/josep-montanya.png",
+    rating: 5,
+    date: "",
+    text: "We work with Borja exclusively and the results have been exceptional. He analyzes every opportunity in depth, both technically and on a human level, and only brings us what truly fits.",
+    source: "cliente",
+  },
+  {
+    name: "Leonardo Soler Rangel",
+    company: "Operations, CSP Spain",
+    avatar: "/avatars/leonardo-soler.png",
+    rating: 5,
+    date: "",
+    text: "The experience was very positive from start to finish. Communication was smooth and follow-up constant. What I value most is the support after the interview, genuine care for the candidate.",
+    source: "cliente",
+  },
+  {
+    name: "Manu Nair",
+    company: "CEO & Founder, Synthara AG",
+    avatar: "/avatars/manu-nair.png",
+    rating: 5,
+    date: "",
+    text: "Botic Partners has been a trusted partner for Synthara, supporting us in both business development and talent acquisition. Approachable, professional, and always quick to respond.",
+    source: "cliente",
+  },
+  {
+    name: "Adrián Menéndez",
+    company: "Regional Director, Kronos Group",
+    avatar: "",
+    rating: 5,
+    date: "",
+    text: "Having worked with other headhunting firms, Botic Partners level of service is among the best: detailed candidate reports, fast responses and strong adaptability.",
+    source: "cliente",
+  },
   {
     name: "Núria Martí",
     company: "Nanusens",
@@ -18,61 +69,8 @@ const reviews = [
     rating: 5,
     date: "4 de febrero, 2026",
     title: "Experiencia de selección excelente",
-    text: "Borja es una persona excepcional, un ejemplo de cómo debería gestionarse un proceso de selección. Desde el primer momento supo entender mi perfil y encontrar un encaje perfecto con la empresa. Su profesionalidad es impecable, pero lo que realmente marca la diferencia es su cercanía y humanidad durante todo el proceso.",
-  },
-  {
-    name: "Ana",
-    company: "",
-    avatar: "",
-    rating: 5,
-    date: "23 de septiembre, 2026",
-    title: "Muy contenta con la atención",
-    text: "Muy contenta con la atención de Borja, gracias a él conseguí una entrevista en una buena empresa ya que me contactó para reclutarme. Además te facilita mucha información y consejos de cara a la entrevista y hace seguimiento de cómo va el proceso de contratación.",
-  },
-  {
-    name: "Aristidis Gianicopulos",
-    company: "",
-    avatar: "",
-    rating: 5,
-    date: "22 de septiembre, 2026",
-    title: "Servicio profesional",
-    text: "Borja me ha ayudado para acercarme a una oportunidad laboral y la verdad que el servicio por su parte fue excelente, respondía rápido y te acompaña durante todo el proceso!",
-  },
-  {
-    name: "Federico Barrientos",
-    company: "",
-    avatar: "",
-    rating: 5,
-    date: "17 de septiembre, 2026",
-    title: "Super recomendable",
-    text: "Borja me acercó una excelente oportunidad laboral, me fue acompañando a lo largo de todo el proceso y es muy atento para ayudarte en lo que necesites.",
-  },
-  {
-    name: "Victor Lobo",
-    company: "",
-    avatar: "",
-    rating: 5,
-    date: "3 de septiembre, 2026",
-    title: "Headhunting confiable",
-    text: "Son serios, profesionales y aseguran la calidad de los perfiles con muchas garantías en el proceso de selección.",
-  },
-  {
-    name: "Franco Ferrari",
-    company: "",
-    avatar: "",
-    rating: 5,
-    date: "27 de julio, 2026",
-    title: "Todo perfecto",
-    text: "Borja es muy profesional, ayudó mucho a que el proceso de selección sea simple, fácil y rápido. En todo momento hizo seguimiento y respondió mis preguntas.",
-  },
-  {
-    name: "Karem Quiroz",
-    company: "",
-    avatar: "",
-    rating: 5,
-    date: "2 de julio, 2026",
-    title: "Profesional",
-    text: "Profesional, el proceso fue muy ordenado y mucha comunicación.",
+    text: "Borja es una persona excepcional, un ejemplo de cómo debería gestionarse un proceso de selección. Desde el primer momento supo entender mi perfil y encontrar un encaje perfecto con la empresa.",
+    source: "trustpilot",
   },
   {
     name: "Vicent Rodrigo",
@@ -82,15 +80,27 @@ const reviews = [
     date: "22 de junio, 2026",
     title: "Servicio excelente",
     text: "Quiero agradecer a Borja por su profesionalidad y cercanía durante todo el proceso. Desde el primer contacto me explicó la oportunidad de forma clara y estuvo disponible para resolver cualquier duda.",
+    source: "trustpilot",
   },
   {
-    name: "Vanessa Moya",
+    name: "Victor Lobo",
     company: "",
     avatar: "",
     rating: 5,
-    date: "13 de abril, 2026",
-    title: "Muy complacida",
-    text: "Desde que me contactaron, ha sido un proceso sencillo. Lograron involucrarme en la selección de una empresa que tiene mis valores y me siento muy complacida desde el primer contacto.",
+    date: "3 de septiembre, 2026",
+    title: "Headhunting confiable",
+    text: "Son serios, profesionales y aseguran la calidad de los perfiles con muchas garantías en el proceso de selección.",
+    source: "trustpilot",
+  },
+  {
+    name: "Ana",
+    company: "",
+    avatar: "",
+    rating: 5,
+    date: "23 de septiembre, 2026",
+    title: "Muy contenta con la atención",
+    text: "Muy contenta con la atención de Borja, gracias a él conseguí una entrevista en una buena empresa. Además te facilita mucha información y consejos de cara a la entrevista y hace seguimiento de cómo va el proceso de contratación.",
+    source: "trustpilot",
   },
   {
     name: "Rebeca Ayuso Álvarez",
@@ -100,33 +110,27 @@ const reviews = [
     date: "10 de marzo, 2026",
     title: "Todo ha ido muy bien",
     text: "Todo ha ido muy bien. Borja me ha aportado la cercanía y seguimiento que se requiere en un momento de cambio.",
+    source: "trustpilot",
   },
   {
-    name: "Abhairaj Singh",
-    company: "IBM",
-    avatar: "/avatars/ABJ.jpeg",
-    rating: 4,
-    date: "2 de febrero, 2026",
-    title: "Borja was great",
-    text: "Borja gave me the confidence to do my best. Unfortunately, I could not secure the job but this was a good learning experience.",
-  },
-  {
-    name: "Nicolas Sopeña Lopez De Lerma",
-    company: "Astara",
-    avatar: "/avatars/nicolas.png",
+    name: "Franco Ferrari",
+    company: "",
+    avatar: "",
     rating: 5,
-    date: "14 de enero, 2026",
-    title: "Excellent service and management",
-    text: "Excellent service and management.",
+    date: "27 de julio, 2026",
+    title: "Todo perfecto",
+    text: "Borja es muy profesional, ayudó mucho a que el proceso de selección sea simple, fácil y rápido. En todo momento hizo seguimiento y respondió mis preguntas.",
+    source: "trustpilot",
   },
   {
-    name: "Laura Núñez Molero",
-    company: "CECOP Group",
-    avatar: "/avatars/LAURA .png",
+    name: "Vanessa Moya",
+    company: "",
+    avatar: "",
     rating: 5,
-    date: "13 de enero, 2026",
-    title: "Todo muy bien 👍",
-    text: "Todo muy bien 👍",
+    date: "13 de abril, 2026",
+    title: "Muy complacida",
+    text: "Desde que me contactaron, ha sido un proceso sencillo. Lograron involucrarme en la selección de una empresa que tiene mis valores y me siento muy complacida desde el primer contacto.",
+    source: "trustpilot",
   },
 ]
 
@@ -156,6 +160,22 @@ function Stars({ rating, size = 18 }: { rating: number; size?: number }) {
   )
 }
 
+function SourceTag({ source, en }: { source: Review["source"]; en: boolean }) {
+  if (source === "trustpilot") {
+    return (
+      <span className="inline-flex items-center gap-1 rounded-full bg-[#00b67a]/10 px-2.5 py-1 text-[11px] font-semibold text-[#00805a]">
+        <svg width="11" height="11" viewBox="0 0 20 20" aria-hidden="true"><path d={STAR} fill="#00b67a" /></svg>
+        Trustpilot
+      </span>
+    )
+  }
+  return (
+    <span className="inline-flex items-center rounded-full bg-boticPurple/10 px-2.5 py-1 text-[11px] font-semibold text-boticPurple">
+      {en ? "Client" : "Cliente"}
+    </span>
+  )
+}
+
 function Avatar({ name, avatar, size = 40 }: { name: string; avatar: string; size?: number }) {
   const initials = name
     .split(" ")
@@ -181,7 +201,7 @@ function Avatar({ name, avatar, size = 40 }: { name: string; avatar: string; siz
   )
 }
 
-function Author({ review, size = 40 }: { review: (typeof reviews)[number]; size?: number }) {
+function Author({ review, size = 40 }: { review: Review; size?: number }) {
   return (
     <div className="flex items-center gap-3">
       <Avatar name={review.name} avatar={review.avatar} size={size} />
@@ -189,7 +209,7 @@ function Author({ review, size = 40 }: { review: (typeof reviews)[number]; size?
         <p className="text-sm font-semibold text-gray-900 truncate">{review.name}</p>
         <p className="text-xs text-gray-500 truncate">
           {review.company && <span className="text-boticPurple font-medium">{review.company}</span>}
-          {review.company && " · "}
+          {review.company && review.date && " · "}
           {review.date}
         </p>
       </div>
@@ -211,9 +231,9 @@ export default function TrustpilotReviews() {
       <div className="mx-auto w-full max-w-[1400px] px-4 sm:px-6 lg:px-10">
         <div className="mb-8 flex flex-col gap-2 md:mb-10 md:flex-row md:items-end md:justify-between">
           <h2 className="text-3xl font-bold tracking-tight text-gray-900 md:text-4xl">
-            {en ? "What our clients say" : "Lo que dicen de nosotros"}
+            {en ? "What clients and candidates say" : "Lo que dicen clientes y candidatos"}
           </h2>
-          <p className="text-sm text-gray-500">{en ? "Verified reviews on Trustpilot" : "Reseñas verificadas en Trustpilot"}</p>
+          <p className="text-sm text-gray-500">{en ? "Client testimonials and verified reviews on Trustpilot" : "Testimonios de clientes y reseñas verificadas en Trustpilot"}</p>
         </div>
 
         <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-12 lg:gap-5">
@@ -246,7 +266,10 @@ export default function TrustpilotReviews() {
           {/* Reseña destacada */}
           <figure className="flex flex-col justify-between rounded-3xl border border-gray-200 bg-gray-50 p-7 sm:col-span-2 lg:col-span-8 lg:p-10">
             <div>
-              <Stars rating={featured.rating} size={22} />
+              <div className="flex items-center justify-between gap-3">
+                <Stars rating={featured.rating} size={22} />
+                <SourceTag source={featured.source} en={en} />
+              </div>
               <blockquote className="mt-5 text-xl font-medium leading-relaxed text-gray-900 md:text-2xl lg:text-[1.7rem] lg:leading-snug">
                 “{featured.text}”
               </blockquote>
@@ -264,8 +287,11 @@ export default function TrustpilotReviews() {
             {rest.map((review, i) => (
               <CarouselItem key={i} className="pl-4 sm:basis-1/2 lg:basis-1/3 lg:pl-5 xl:basis-1/4">
                 <figure className="flex h-full flex-col gap-4 rounded-3xl border border-gray-200 bg-white p-6">
-                  <Stars rating={review.rating} />
-                  <p className="font-semibold text-gray-900">{review.title}</p>
+                  <div className="flex items-center justify-between gap-3">
+                    <Stars rating={review.rating} />
+                    <SourceTag source={review.source} en={en} />
+                  </div>
+                  {review.title && <p className="font-semibold text-gray-900">{review.title}</p>}
                   <blockquote className="flex-1 text-[0.95rem] leading-relaxed text-gray-700">“{review.text}”</blockquote>
                   <figcaption className="border-t border-gray-100 pt-4">
                     <Author review={review} />

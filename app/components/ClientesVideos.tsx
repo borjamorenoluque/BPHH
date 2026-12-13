@@ -87,29 +87,31 @@ export default function ClientesVideos() {
         </motion.div>
 
         {CLIENTES.length > 0 && (
-          <div className="mt-10 grid grid-cols-2 items-center gap-x-8 gap-y-6 sm:grid-cols-3 lg:grid-cols-5">
-            {CLIENTES.map((cliente, i) => (
-              <motion.div
-                key={`${cliente.nombre}-${i}`}
-                initial={{ opacity: 0, y: 16 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true, amount: 0.4 }}
-                transition={{ duration: 0.4, delay: i * 0.05 }}
-                className="group relative flex h-16 items-center justify-center px-2 text-center"
-              >
-                {cliente.esEjemplo && (
-                  <span className="absolute right-2 top-2 rounded-full bg-amber-400 px-2 py-0.5 text-[10px] font-bold text-amber-950">
-                    {t("clientesVideos.exampleBadge")}
-                  </span>
-                )}
-                {cliente.logo ? (
-                  // eslint-disable-next-line @next/next/no-img-element
-                  <img src={cliente.logo} alt={cliente.nombre} loading="lazy" className="max-h-10 w-auto max-w-[150px] object-contain opacity-70 grayscale transition duration-300 group-hover:opacity-100 group-hover:grayscale-0" />
-                ) : (
-                  <span className="text-base font-bold uppercase tracking-wide text-slate-500 transition group-hover:text-slate-800">{cliente.nombre}</span>
-                )}
-              </motion.div>
-            ))}
+          <div className="botic-marquee relative mt-10 overflow-hidden [mask-image:linear-gradient(to_right,transparent,black_8%,black_92%,transparent)]">
+            <div className="botic-marquee-track flex w-max items-center">
+              {[0, 1].map((copia) => (
+                <div key={copia} aria-hidden={copia === 1} className="flex shrink-0 items-center">
+                  {CLIENTES.map((cliente, i) => (
+                    <div
+                      key={`${copia}-${cliente.nombre}-${i}`}
+                      className="group relative flex h-16 w-44 shrink-0 items-center justify-center px-4 text-center"
+                    >
+                      {cliente.esEjemplo && (
+                        <span className="absolute right-2 top-2 rounded-full bg-amber-400 px-2 py-0.5 text-[10px] font-bold text-amber-950">
+                          {t("clientesVideos.exampleBadge")}
+                        </span>
+                      )}
+                      {cliente.logo ? (
+                        // eslint-disable-next-line @next/next/no-img-element
+                        <img src={cliente.logo} alt={copia === 0 ? cliente.nombre : ""} loading="lazy" className="max-h-10 w-auto max-w-[150px] object-contain opacity-70 grayscale transition duration-300 group-hover:opacity-100 group-hover:grayscale-0" />
+                      ) : (
+                        <span className="text-base font-bold uppercase tracking-wide text-slate-500 transition group-hover:text-slate-800">{cliente.nombre}</span>
+                      )}
+                    </div>
+                  ))}
+                </div>
+              ))}
+            </div>
           </div>
         )}
 

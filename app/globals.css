@@ -74,3 +74,19 @@ html { scroll-behavior: smooth; }
   font-size: 0.72rem;
   font-weight: 600;
 }
+
+/* Marquesina de logos de clientes (estilo cadencia.es) */
+@keyframes botic-marquee {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+.botic-marquee-track {
+  animation: botic-marquee 60s linear infinite;
+  will-change: transform;
+}
+.botic-marquee:hover .botic-marquee-track {
+  animation-play-state: paused;
+}
+@media (prefers-reduced-motion: reduce) {
+  .botic-marquee-track { animation: none; }
+}

@@ -1,4 +1,6 @@
 "use client"
+
+import { motion } from "framer-motion"
 import { useLanguage } from "@/lib/i18n/LanguageContext"
 
 const imageUrls = [
@@ -10,57 +12,30 @@ const imageUrls = [
 
 export default function RecruitmentTimeline() {
   const { t } = useLanguage()
-
-  const steps = t("recruitment.steps") as {
-    title: string
-    description: string
-  }[]
-
-  if (!steps || !Array.isArray(steps)) {
-    return null
-  }
-
+  const steps = t("recruitment.steps") as unknown as { title: string; description: string }[]
+  if (!steps || !Array.isArray(steps)) return null
   return (
-    <section className="bg-white text-gray-800 py-16 md:py-24">
-      <div className="max-w-6xl mx-auto px-4">
-        <h2 className="text-4xl font-bold text-center mb-16 md:mb-24 text-gray-900">{t("recruitment.title")}</h2>
-        <div className="space-y-20 md:space-y-24">
-          {steps.map((step, index) => {
-            const isTextStep = index % 2 === 0
-            const isNumberLeft = index % 2 === 0
-
-            const numberEl = (
-              <div className="flex items-center justify-center h-full">
-                <span className="text-8xl lg:text-9xl font-bold text-primary/20 select-none">
-                  {(index + 1).toString().padStart(2, "0")}
-                </span>
+    <section className="bg-[#111126] text-white py-20 md:py-28 relative overflow-hidden">
+      <div className="pointer-events-none absolute -top-32 right-0 h-96 w-96 rounded-full bg-boticPurple/25 blur-3xl" />
+      <div className="pointer-events-none absolute -bottom-40 left-0 h-96 w-96 rounded-full bg-indigo-500/15 blur-3xl" />
+      <div className="relative max-w-6xl mx-auto px-4">
+        <motion.div initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ duration: 0.5 }} className="text-center max-w-2xl mx-auto mb-16">
+          <p className="botic-eyebrow text-indigo-300 mb-3">01 — 04</p>
+          <h2 className="text-3xl md:text-5xl font-bold tracking-tight">{t("recruitment.title")}</h2>
+          <p className="mt-4 text-lg text-gray-300 leading-relaxed">{t("recruitment.subtitle")}</p>
+        </motion.div>
+        <div className="grid gap-6 md:grid-cols-2">
+          {steps.map((step, index) => (
+            <motion.article key={step.title} initial={{ opacity: 0, y: 28 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, margin: "-60px" }} transition={{ duration: 0.5, delay: (index % 2) * 0.12 }} className="group relative overflow-hidden rounded-3xl border border-white/10 bg-white/[0.04] backdrop-blur transition duration-300 hover:-translate-y-1 hover:border-boticPurple/50 hover:bg-white/[0.07]">
+              <div className="h-44 bg-cover bg-center opacity-80 transition duration-500 group-hover:scale-[1.03]" style={{ backgroundImage: `url(${imageUrls[index]})` }} aria-hidden="true" />
+              <div className="absolute inset-x-0 top-0 h-44 bg-gradient-to-t from-[#111126] via-[#111126]/35 to-transparent" />
+              <div className="relative p-7 md:p-8 -mt-10">
+                <span className="text-5xl font-bold text-white/25 select-none">{(index + 1).toString().padStart(2, "0")}</span>
+                <h3 className="mt-2 text-2xl font-bold tracking-tight">{step.title}</h3>
+                <p className="mt-3 text-gray-300 leading-relaxed">{step.description}</p>
               </div>
-            )
-
-            const contentEl = isTextStep ? (
-              <div className="flex flex-col justify-center h-full">
-               
-                <h3 className="text-3xl lg:text-4xl font-bold text-gray-800">{step.title}</h3>
-              </div>
-            ) : (
-              <div
-                className="relative rounded-lg shadow-xl text-white bg-cover bg-center min-h-[350px] lg:min-h-[400px] flex flex-col justify-end p-8 md:p-12 w-full"
-                style={{ backgroundImage: `url(${imageUrls[index]})` }}
-              >
-                <div className="absolute inset-0 bg-slate-900/70 rounded-lg" />
-                <div className="relative z-10">
-                  <h3 className="text-3xl lg:text-4xl font-bold">{step.title}</h3>
-                </div>
-              </div>
-            )
-
-            return (
-              <div key={index} className="grid md:grid-cols-4 gap-8 md:gap-16 items-center">
-                <div className={`${isNumberLeft ? "md:order-2" : "md:order-1"} md:col-span-3`}>{contentEl}</div>
-                <div className={`${isNumberLeft ? "md:order-1" : "md:order-2"} md:col-span-1`}>{numberEl}</div>
-              </div>
-            )
-          })}
+            </motion.article>
+          ))}
         </div>
       </div>
     </section>

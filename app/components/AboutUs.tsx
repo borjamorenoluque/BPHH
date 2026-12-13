@@ -36,7 +36,7 @@ export default function AboutBorjaSection({
         }
 
   return (
-    <section id={id} className={`py-16 bg-white ${className}`}>
+    <section id={id} className={`py-20 md:py-28 bg-white scroll-mt-20 ${className}`}>
       <div className="container mx-auto px-4">
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-10 items-center">
           <motion.div
@@ -46,14 +46,15 @@ export default function AboutBorjaSection({
             transition={{ duration: 0.45 }}
             className="order-1 lg:order-1"
           >
-            <h2 className="text-3xl md:text-4xl font-bold text-gray-900 mb-5">{content.title}</h2>
+            <p className="botic-eyebrow text-boticPurple mb-3">Botic Partners</p>
+            <h2 className="text-3xl md:text-5xl font-bold tracking-tight text-gray-900 mb-6">{content.title}</h2>
 
             <div className="space-y-4 text-gray-700 leading-relaxed">
               <p>{content.p1}</p>
               <p>{content.p2}</p>
             </div>
 
-            <div className="mt-6 rounded-2xl border border-gray-100 bg-gray-50 p-6 shadow-sm relative">
+            <div className="mt-8 rounded-3xl border border-boticPurple/15 bg-gradient-to-br from-boticPurple/[0.06] to-gray-50 p-7 shadow-sm relative">
               <div className="absolute -top-4 left-6 bg-white border border-gray-100 rounded-xl p-2 shadow-sm">
                 <Quote className="h-5 w-5 text-boticPurple" />
               </div>
@@ -68,7 +69,8 @@ export default function AboutBorjaSection({
             transition={{ duration: 0.45 }}
             className="relative order-2 lg:order-2"
           >
-            <div className="relative w-full h-[420px] rounded-2xl overflow-hidden shadow-lg border border-gray-100">
+            <div className="absolute -inset-3 rounded-[2rem] bg-gradient-to-br from-boticPurple/25 to-indigo-300/20 blur-xl" aria-hidden="true" />
+            <div className="relative w-full h-[460px] rounded-3xl overflow-hidden shadow-2xl border border-gray-100">
               <Image src={imageSrc} alt={imageAlt} fill className="object-cover" priority={false} />
             </div>
           </motion.div>

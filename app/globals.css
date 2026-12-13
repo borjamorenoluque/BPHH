@@ -61,3 +61,16 @@
   background: linear-gradient(120deg, #a78bfa 0%, #818cf8 100%);
   clip-path: polygon(0 0, 100% 0, 100% 85%, 0 100%);
 }
+
+/* Redesign 2026 — additive only, safe for careers/CMS pages */
+html { scroll-behavior: smooth; }
+::selection { background: #4251f0; color: #fff; }
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+}
+.botic-eyebrow {
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  font-size: 0.72rem;
+  font-weight: 600;
+}

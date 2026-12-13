@@ -87,19 +87,34 @@ export default function ClientesVideos() {
         </motion.div>
 
         {CLIENTES.length > 0 && (
-          <div className="botic-marquee relative left-1/2 mt-10 flex h-[180px] w-screen -translate-x-1/2 flex-col justify-center gap-2 overflow-hidden [mask-image:linear-gradient(to_right,transparent,black_8%,black_92%,transparent)]">
+          <div
+            className="botic-marquee"
+            style={{ height: 180, marginTop: 40, overflow: "hidden" }}
+          >
             {[CLIENTES.slice(0, 15), CLIENTES.slice(15, 30)].map((fila, filaIdx) => (
-              <div key={filaIdx} className="overflow-hidden">
-                <div className={`botic-marquee-track flex w-max items-center ${filaIdx === 1 ? "botic-marquee-track-reverse" : ""}`}>
+              <div key={filaIdx} className="botic-marquee-row">
+                <div className={`botic-marquee-track ${filaIdx === 1 ? "botic-marquee-track-reverse" : ""}`}>
                   {[0, 1].map((copia) => (
-                    <div key={copia} aria-hidden={copia === 1} className="flex shrink-0 items-center">
+                    <div key={copia} aria-hidden={copia === 1} className="botic-marquee-copy">
                       {fila.map((cliente, i) => (
-                        <div key={`${copia}-${cliente.nombre}-${i}`} className="group relative flex h-[72px] w-44 shrink-0 items-center justify-center px-6 text-center">
+                        <div key={`${copia}-${cliente.nombre}-${i}`} className="botic-marquee-cell">
                           {cliente.logo ? (
                             // eslint-disable-next-line @next/next/no-img-element
-                            <img src={cliente.logo} alt={copia === 0 ? cliente.nombre : ""} loading="lazy" style={{ maxHeight: 36, maxWidth: 110 }} className="h-auto w-auto object-contain opacity-55 grayscale transition duration-300 group-hover:opacity-100 group-hover:grayscale-0" />
+                            <img
+                              src={cliente.logo}
+                              alt={copia === 0 ? cliente.nombre : ""}
+                              loading="lazy"
+                              className="botic-marquee-logo"
+                              style={{
+                                maxHeight: 36,
+                                maxWidth: 110,
+                                width: "auto",
+                                height: "auto",
+                                objectFit: "contain",
+                              }}
+                            />
                           ) : (
-                            <span className="text-sm font-bold uppercase tracking-wide text-slate-500">{cliente.nombre}</span>
+                            <span className="botic-marquee-name">{cliente.nombre}</span>
                           )}
                         </div>
                       ))}

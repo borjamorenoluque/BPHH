@@ -75,16 +75,135 @@ html { scroll-behavior: smooth; }
   font-weight: 600;
 }
 
-/* Marquesina de logos de clientes (estilo cadencia.es) */
+/*
+ * Hero y marquesina con CSS propio.
+ * No dependen de que Tailwind genere clases arbitrarias en producción:
+ * el layout crítico vive aquí y, además, inline en los componentes.
+ */
+.botic-hero {
+  position: relative;
+  width: 100%;
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  color: #fff;
+  background: #1a1a2e;
+}
+.botic-hero-grid {
+  position: relative;
+  z-index: 10;
+  width: 100%;
+  max-width: 80rem;
+  margin-left: auto;
+  margin-right: auto;
+  padding: 10rem 1rem;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 2rem;
+  align-items: center;
+  box-sizing: border-box;
+}
+.botic-hero-copy {
+  display: flex;
+  flex-direction: column;
+  gap: 2.5rem;
+  text-align: center;
+  min-width: 0;
+}
+.botic-hero-title {
+  font-size: clamp(3.5rem, 7vw, 6rem);
+  line-height: 0.98;
+  font-weight: 700;
+  letter-spacing: -0.025em;
+  margin: 0;
+  overflow-wrap: break-word;
+}
+@media (min-width: 768px) {
+  .botic-hero-grid { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+  .botic-hero-copy { text-align: left; }
+}
+@media (max-width: 767px) {
+  .botic-hero-grid { padding-top: 8rem; padding-bottom: 8rem; }
+  .botic-hero-title { font-size: clamp(3rem, 14vw, 4.5rem); }
+}
+
+/* Marquesina de logos de clientes (estilo cadencia.es): 2 filas, sentidos opuestos */
 @keyframes botic-marquee {
   from { transform: translateX(0); }
   to { transform: translateX(-50%); }
 }
+.botic-marquee {
+  position: relative;
+  left: 50%;
+  width: 100vw;
+  height: 180px;
+  margin-top: 2.5rem;
+  transform: translateX(-50%);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 0.5rem;
+  overflow: hidden;
+  -webkit-mask-image: linear-gradient(to right, transparent, black 8%, black 92%, transparent);
+  mask-image: linear-gradient(to right, transparent, black 8%, black 92%, transparent);
+  box-sizing: border-box;
+}
+.botic-marquee-row {
+  overflow: hidden;
+  flex: 0 0 auto;
+  width: 100%;
+}
 .botic-marquee-track {
+  display: flex;
+  width: max-content;
+  max-width: none;
+  align-items: center;
   animation: botic-marquee 70s linear infinite;
   will-change: transform;
 }
 .botic-marquee-track-reverse { animation-direction: reverse; }
+.botic-marquee-copy {
+  display: flex;
+  flex-shrink: 0;
+  align-items: center;
+}
+.botic-marquee-cell {
+  position: relative;
+  display: flex;
+  height: 72px;
+  width: 176px;
+  flex: 0 0 176px;
+  align-items: center;
+  justify-content: center;
+  padding-left: 1.5rem;
+  padding-right: 1.5rem;
+  text-align: center;
+  box-sizing: border-box;
+}
+.botic-marquee-logo {
+  display: block;
+  width: auto;
+  height: auto;
+  max-width: 110px;
+  max-height: 36px;
+  object-fit: contain;
+  opacity: 0.55;
+  filter: grayscale(1);
+  transition: opacity 300ms ease, filter 300ms ease;
+}
+.botic-marquee-cell:hover .botic-marquee-logo {
+  opacity: 1;
+  filter: grayscale(0);
+}
+.botic-marquee-name {
+  font-size: 0.875rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.025em;
+  color: #64748b;
+}
 .botic-marquee:hover .botic-marquee-track {
   animation-play-state: paused;
 }

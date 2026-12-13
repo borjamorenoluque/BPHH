@@ -96,14 +96,14 @@ export default function Hero() {
         <Threads amplitude={0.2} className="w-full h-full object-cover -mt-4 md:mt-0" />
       </div>
       <div className="absolute inset-0 z-[1] bg-gradient-to-br from-[#1A1A2E]/95 via-black/75 to-[#4251f0]/35" />
-      <div className="relative z-10 container mx-auto px-4 grid md:grid-cols-2 gap-8 items-center pt-20">
+      <div className="relative z-10 container mx-auto px-4 grid md:grid-cols-2 gap-8 items-center py-32 md:py-40">
         <motion.div
           initial={{ opacity: 0, y: 24 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.6, ease: "easeOut" }}
           className="space-y-10 text-center md:text-left"
         >
-          <h1 className="text-6xl md:text-7xl lg:text-8xl font-bold leading-[0.98] tracking-tight">
+          <h1 style={{ fontSize: "clamp(3.5rem, 7vw, 6rem)" }} className="font-bold leading-[0.98] tracking-tight">
             {t("home.hero.title")}
           </h1>
           <div className="flex flex-col sm:flex-row gap-3 justify-center md:justify-start pt-2">

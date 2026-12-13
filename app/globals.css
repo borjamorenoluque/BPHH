@@ -81,9 +81,10 @@ html { scroll-behavior: smooth; }
   to { transform: translateX(-50%); }
 }
 .botic-marquee-track {
-  animation: botic-marquee 60s linear infinite;
+  animation: botic-marquee 70s linear infinite;
   will-change: transform;
 }
+.botic-marquee-track-reverse { animation-direction: reverse; }
 .botic-marquee:hover .botic-marquee-track {
   animation-play-state: paused;
 }

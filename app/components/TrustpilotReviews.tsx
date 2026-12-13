@@ -29,7 +29,7 @@ const reviews: Review[] = [
   {
     name: "Josep Montanyà",
     company: "CEO, Nanusens",
-    avatar: "/avatars/josep-montanya.png",
+    avatar: "/avatars/josep-montanya.jpg",
     rating: 5,
     date: "",
     text: "We work with Borja exclusively and the results have been exceptional. He analyzes every opportunity in depth, both technically and on a human level, and only brings us what truly fits.",
@@ -38,7 +38,7 @@ const reviews: Review[] = [
   {
     name: "Leonardo Soler Rangel",
     company: "Operations, CSP Spain",
-    avatar: "/avatars/leonardo-soler.png",
+    avatar: "/avatars/leonardo-soler.jpg",
     rating: 5,
     date: "",
     text: "The experience was very positive from start to finish. Communication was smooth and follow-up constant. What I value most is the support after the interview, genuine care for the candidate.",
@@ -47,7 +47,7 @@ const reviews: Review[] = [
   {
     name: "Manu Nair",
     company: "CEO & Founder, Synthara AG",
-    avatar: "/avatars/manu-nair.png",
+    avatar: "/avatars/manu-nair.jpg",
     rating: 5,
     date: "",
     text: "Botic Partners has been a trusted partner for Synthara, supporting us in both business development and talent acquisition. Approachable, professional, and always quick to respond.",
@@ -56,7 +56,7 @@ const reviews: Review[] = [
   {
     name: "Adrián Menéndez",
     company: "Regional Director, Kronos Group",
-    avatar: "",
+    avatar: "/avatars/adrian-menendez.jpg",
     rating: 5,
     date: "",
     text: "Having worked with other headhunting firms, Botic Partners level of service is among the best: detailed candidate reports, fast responses and strong adaptability.",

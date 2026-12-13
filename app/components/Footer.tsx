@@ -8,7 +8,7 @@ export default function Footer() {
   const { t } = useLanguage()
 
   return (
-    <footer className="bg-gray-900 text-gray-300 py-10">
+    <footer className="bg-[#111126] text-gray-300 py-14">
       <div className="container mx-auto px-4 grid grid-cols-1 md:grid-cols-4 gap-8">
         <div className="space-y-4">
           <h3 className="text-xl font-bold text-white">{t("footer.title")}</h3>
@@ -38,12 +38,12 @@ export default function Footer() {
               </Link>
             </li>
             <li>
-              <Link href="/services" className="hover:text-white">
+              <Link href="/#core-services" className="hover:text-white">
                 {t("nav.services")}
               </Link>
             </li>
             <li>
-              <Link href="/industries" className="hover:text-white">
+              <Link href="/#industries" className="hover:text-white">
                 {t("nav.industries")}
               </Link>
             </li>
@@ -86,7 +86,7 @@ export default function Footer() {
           </ul>
         </div>
       </div>
-      <div className="border-t border-gray-700 mt-8 pt-6 text-center text-sm text-gray-500">
+      <div className="border-t border-white/10 mt-10 pt-6 text-center text-sm text-gray-500">
         &copy; {new Date().getFullYear()} {t("footer.title")}. {t("footer.rights")}
       </div>
     </footer>

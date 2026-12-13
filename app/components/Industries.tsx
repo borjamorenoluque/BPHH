@@ -133,9 +133,11 @@ export default function Industries() {
 
       <div className="container mx-auto px-4 relative z-10">
         <div className="text-center mb-16">
-          <h2 className="text-4xl font-bold mb-4 bg-clip-text text-transparent bg-gradient-to-r from-primary to-primary-foreground">
+          <p className="botic-eyebrow text-boticPurple mb-3">{t("nav.industries")}</p>
+          <h2 className="text-3xl md:text-5xl font-bold tracking-tight mb-4 text-gray-900">
             {t("industries.title")}
           </h2>
+          <p className="text-lg text-gray-600 max-w-2xl mx-auto">{t("industries.subtitle")}</p>
         </div>
 
         {/* Carrusel unificado (móvil y escritorio) */}
@@ -158,7 +160,7 @@ export default function Industries() {
                     onMouseEnter={() => { setHoveredIndustry(index); setIsAutoScrollEnabled(false); }}
                     onMouseLeave={() => { setHoveredIndustry(null); setIsAutoScrollEnabled(true); }}
                   >
-                    <Card className={`h-full overflow-hidden transition-all duration-300 border-2 ${isHovered ? `shadow-xl ${industry.borderColor}` : 'border-transparent shadow-md'}`}>
+                    <Card className={`h-full overflow-hidden rounded-3xl transition-all duration-300 border-2 ${isHovered ? `shadow-xl -translate-y-1 ${industry.borderColor}` : 'border-transparent shadow-md'}`}>
                       <CardContent className={`${industry.bgColor} p-6 md:p-8 h-full flex flex-col`}>
                         <div className="flex flex-col items-center text-center h-full">
                           <div className={`w-20 h-20 md:w-16 md:h-16 rounded-full mb-6 bg-gradient-to-br ${industry.color} flex items-center justify-center overflow-hidden shadow-sm`}>

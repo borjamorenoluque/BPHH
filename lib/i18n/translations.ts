@@ -51,16 +51,17 @@ export const translations = {
     },
     home: {
       hero: {
-        title: "AI-Powered Talent Acquisition",
-        subtitle: "We connect top-tier talent with leading companies, leveraging cutting-edge AI to ensure the perfect match.",
+        eyebrow: "Headhunting · AI automation · Strategic scouting",
+        title: "The right talent. Faster, with AI and judgement.",
+        subtitle: "We connect top-tier talent with leading companies, combining AI-powered search with senior headhunting judgement to secure the right fit — not just a CV that matches.",
         lastMatch: "Last Matches",
         jobTitle: "Senior Backend Engineer",
         jobDescription: "A leading fintech company is looking for a skilled engineer to build and scale their core infrastructure.",
         generalScore: "General Score",
         technicalSkills: "Technical Skills",
         teamFit: "Team Fit",
-        ctaPrimary: "Get Started",
-        ctaSecondary: "Watch Demo",
+        ctaPrimary: "Book a call",
+        ctaSecondary: "Explore our services",
       },
       trustedBy: {
         title: "Trusted by Industry Leaders",
@@ -163,7 +164,7 @@ export const translations = {
 
     recruitment: {
       title: "Our Recruitment Process",
-      subtitle: "A streamlined and efficient process to find the best talent for your needs.",
+      subtitle: "Clear, human and transparent — from the first call to onboarding. You always know where the process stands.",
       steps: [
         {
           id: "01",
@@ -228,19 +229,19 @@ export const translations = {
       title: "At Botic Partners, we drive company growth by combining talent, technology, and strategic vision.\nWe do this through specialized headhunting, AI process automation, and support for growth and international expansion.",
       permanentStaff: {
         title: "Permanent Staff Headhunting",
-        description: "Finding long-term talent that aligns with your company culture and goals.",
+        description: "Specialised search and selection of the best talent, without the bullshit and on time. Few profiles, deeply assessed, ready to interview.",
       },
       freelanceTalent: {
         title: "AI Process Automation",
         description: "We train companies in AI and teach how to create agents that work 24/7 and how to automate processes with n8n and Claude from scratch with personalised guidance.",
       },
       maServices: {
-        title: "M&A Services",
-        description: "Strategic support for mergers and acquisitions to drive business growth.",
+        title: "Strategic Company Scouting",
+        description: "Strategic support for growth, expansion and corporate operations: investors, buyers and partners around your business.",
       },
       whatWeDo: "What We Do",
-      sectionTitle: "Our Services",
-      subtitle: "Comprehensive solutions for your talent and growth needs.",
+      sectionTitle: "Three ways to grow, one partner",
+      subtitle: "Talent, technology and strategic vision — combined around what your company needs next.",
       learnMore: "Learn More",
       readyToFind: "Ready to find your perfect match?",
       readyToFindDesc: "Let's discuss how we can help you achieve your business goals.",
@@ -554,8 +555,8 @@ export const translations = {
     },
     contact: {
       callNow: "Call Now",
-      title: "Strategic Partners for Your Business Success.",
-      subtitle: "Whether you're looking for talent or your next big opportunity, we're here to help.",
+      title: "Let's talk about your next hire — or your next move.",
+      subtitle: "Whether you are looking for talent, AI automation or a strategic partner, tell us where you want to get to.",
       name: "Name",
       email: "Email",
       emailPlaceholder: "your.email@company.com",
@@ -991,16 +992,17 @@ export const translations = {
     },
     home: {
       hero: {
-        title: "Adquisición de talento potenciada por IA",
-        subtitle: "Conectamos talento de primer nivel con empresas líderes, aprovechando la IA de vanguardia para asegurar la combinación perfecta.",
+        eyebrow: "Headhunting · Automatización con IA · Scouting estratégico",
+        title: "El talento adecuado. Más rápido, con IA y criterio.",
+        subtitle: "Conectamos talento de primer nivel con empresas líderes, combinando búsqueda potenciada por IA con criterio senior de headhunting para asegurar el encaje adecuado, no solo un CV que encaja en papel.",
         lastMatch: "Últimos matches",
         jobTitle: "Ingeniero de backend senior",
         jobDescription: "Una empresa líder en fintech busca un ingeniero calificado para construir y escalar su infraestructura central.",
         generalScore: "Puntaje general",
         technicalSkills: "Habilidades técnicas",
         teamFit: "Ajuste de equipo",
-        ctaPrimary: "Comenzar",
-        ctaSecondary: "Ver demo",
+        ctaPrimary: "Agendar una llamada",
+        ctaSecondary: "Ver nuestros servicios",
       },
       trustedBy: {
         title: "Con la confianza de líderes de la industria",
@@ -1108,7 +1110,7 @@ export const translations = {
 
     recruitment: {
       title: "Nuestro proceso de reclutamiento",
-      subtitle: "Un proceso optimizado y eficiente para encontrar el mejor talento para tus necesidades.",
+      subtitle: "Claro, humano y transparente, desde la primera llamada hasta la incorporación. Siempre sabes en qué punto está el proceso.",
       steps: [
         {
           id: "01",
@@ -1174,7 +1176,7 @@ export const translations = {
       title: "En Botic Partners impulsamos el crecimiento de las empresas combinando talento, tecnología y visión estratégica.\nLo hacemos a través de headhunting especializado, automatización de procesos con IA y apoyo en crecimiento y expansión internacional.",
       permanentStaff: {
         title: "Headhunting",
-        description: "Búsqueda y selección del mejor talento, sin bullshit y a tiempo.",
+        description: "Búsqueda y selección especializada del mejor talento, sin bullshit y a tiempo. Pocos perfiles, muy bien evaluados y listos para entrevistar.",
       },
       freelanceTalent: {
         title: "Automatización de procesos con IA",
@@ -1182,11 +1184,11 @@ export const translations = {
       },
       maServices: {
         title: "Scouting estratégico de empresas",
-        description: "Apoyo estratégico en operaciones de crecimiento y expansión empresarial.",
+        description: "Apoyo estratégico en crecimiento, expansión y operaciones corporativas: inversores, compradores y socios en torno a tu negocio.",
       },
       whatWeDo: "Qué Hacemos",
-      sectionTitle: "Nuestros servicios",
-      subtitle: "Soluciones integrales para tus necesidades de talento y crecimiento.",
+      sectionTitle: "Tres formas de crecer, un solo socio",
+      subtitle: "Talento, tecnología y visión estratégica, combinados en torno a lo que tu empresa necesita ahora.",
       learnMore: "Saber Más",
       readyToFind: "¿Listo para encontrar tu pareja perfecta?",
       readyToFindDesc: "Hablemos de cómo podemos ayudarte a alcanzar tus objetivos de negocio.",
@@ -1484,8 +1486,8 @@ export const translations = {
     },
     contact: {
       callNow: "Llamar ahora",
-      title: "Contacta con nosotros.",
-      subtitle: "Ya sea que estés buscando talento o tu próxima gran oportunidad, estamos aquí para ayudarte.",
+      title: "Hablemos de tu próxima contratación, o de tu próximo paso.",
+      subtitle: "Busques talento, automatización con IA o un socio estratégico, cuéntanos a dónde quieres llegar.",
       name: "Nombre",
       email: "Correo Electrónico",
       emailPlaceholder: "tu.correo@empresa.com",

@@ -76,7 +76,7 @@ export function Header() {
   };
 
   const renderNavItem = (item: any, isMobile = false) => {
-    const baseClasses = "text-lg font-semibold tracking-wide transition-colors duration-200";
+    const baseClasses = "text-[15px] font-semibold tracking-wide transition-colors duration-200";
 
     const desktopColor = hasDarkHero
       ? isScrolled
@@ -104,7 +104,7 @@ export function Header() {
   };
 
   return (
-    <header className={`py-4 px-6 fixed w-full z-50 transition-all duration-300 ${isScrolled || !hasDarkHero ? "bg-white/80 backdrop-blur-md shadow-md" : "bg-transparent"}`}>
+    <header className={`py-3.5 px-6 fixed w-full z-50 transition-all duration-300 ${isScrolled || !hasDarkHero ? "bg-white/85 backdrop-blur-xl shadow-sm border-b border-gray-900/5" : "bg-transparent"}`}>
       <div className="container mx-auto flex justify-between items-center">
         <Link href="/" className={`flex items-center space-x-2 ${path.startsWith("/blog/") ? "hidden md:flex" : ""}`}>
           <Image src="https://hebbkx1anhila5yf.public.blob.vercel-storage.com/botic%20long-Uu1ik81vsOqA55IYRxP8xIzHs4xpzU.png" alt="Botic Partners" width={200} height={50} className="h-8 w-auto drop-shadow" />
@@ -122,7 +122,7 @@ export function Header() {
             // variant={`${isScrolled && path !== "/" ? "default" : "secondary"}`}
             variant="default"
             size="sm"
-            className="hidden md:inline-flex text-white"
+            className="hidden md:inline-flex text-white rounded-full px-5 shadow-lg shadow-boticPurple/25"
             onClick={handleContact}
           >
             {t("nav.contact")}

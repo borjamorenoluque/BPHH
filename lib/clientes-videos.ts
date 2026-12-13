@@ -64,6 +64,10 @@ export const CLIENTES: Cliente[] = [
   { nombre: "Uniteco", logo: "/clientes/uniteco.png" },
   { nombre: "Nanusens", logo: "/clientes/nanusens.png" },
   { nombre: "GSE", logo: "/clientes/gse.png" },
+  { nombre: "Synthara", logo: "/clientes/synthara.png" },
+  { nombre: "CSP Spain", logo: "/clientes/csp-spain.png" },
+  { nombre: "Kronos", logo: "/clientes/kronos.png" },
+  { nombre: "Nexthink", logo: "/clientes/nexthink.png" },
 ];
 
 export const VIDEOS: Video[] = [

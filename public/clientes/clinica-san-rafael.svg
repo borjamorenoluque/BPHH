@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 580 132" fill="none" role="img" aria-label="Clínica San Rafael">
+  <g transform="translate(8 2)" stroke="#009ed5" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M84 5C51 7 30 27 27 53c-1 10-11 15-11 22 0 6 7 8 10 10 3 2 2 7 4 11 2 4 8 4 7 9-1 8 0 17 9 22 10 6 25 6 38 2"/>
+    <path d="M4 63h49l17-11 50 19v34"/>
+  </g>
+  <text x="140" y="62" font-family="Gabarito, 'Trebuchet MS', sans-serif" font-size="40" font-weight="800" letter-spacing="-0.8" fill="#14232b">Clínica San Rafael</text>
+  <text x="142" y="94" font-family="'Hanken Grotesk', sans-serif" font-size="19" font-weight="600" letter-spacing="2.8" fill="#4a5a63">DRES. QUIRÓS · SALUD MENTAL</text>
+</svg>

@@ -46,7 +46,6 @@ export default function AboutBorjaSection({
             transition={{ duration: 0.45 }}
             className="order-1 lg:order-1"
           >
-            <p className="botic-eyebrow text-boticPurple mb-3">Botic Partners</p>
             <h2 className="text-3xl md:text-5xl font-bold tracking-tight text-gray-900 mb-6">{content.title}</h2>
 
             <div className="space-y-4 text-gray-700 leading-relaxed">

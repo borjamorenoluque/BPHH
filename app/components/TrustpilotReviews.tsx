@@ -233,7 +233,6 @@ export default function TrustpilotReviews() {
           <h2 className="text-3xl font-bold tracking-tight text-gray-900 md:text-4xl">
             {en ? "What clients and candidates say" : "Lo que dicen clientes y candidatos"}
           </h2>
-          <p className="text-sm text-gray-500">{en ? "Client testimonials and verified reviews on Trustpilot" : "Testimonios de clientes y reseñas verificadas en Trustpilot"}</p>
         </div>
 
         <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-12 lg:gap-5">
